@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maqueta navegable de TechAssist AI, un asistente de soporte técnico.">
+  <title>TechAssist AI | Soporte técnico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800">
+  <div class="min-h-screen">
+    <header class="bg-slate-950 text-white shadow-lg">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+        <a href="#" class="flex items-center gap-3" aria-label="TechAssist AI, inicio">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-blue-500 text-xl font-bold">T</span>
+          <span>
+            <span class="block text-lg font-bold tracking-tight">TechAssist <span class="text-blue-400">AI</span></span>
+            <span class="block text-xs text-slate-400">Asistente de soporte técnico</span>
+          </span>
+        </a>
+        <div class="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Maqueta de demostración
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:py-10">
+      <aside class="space-y-5">
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-sm font-semibold text-slate-900">Centro de ayuda</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-500">Selecciona un tema para ver un ejemplo de consulta.</p>
+          <nav class="mt-4 space-y-2" aria-label="Temas de soporte">
+            <button data-question="Mi computador no tiene conexión a Internet." class="topic-btn flex w-full items-center gap-3 rounded-xl bg-blue-50 px-3 py-3 text-left text-sm font-medium text-blue-700 ring-1 ring-blue-100 hover:bg-blue-100">
+              <span>🌐</span> Conexión a Internet
+            </button>
+            <button data-question="Mi computador no enciende. ¿Qué puedo revisar?" class="topic-btn flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-slate-600 hover:bg-slate-50">
+              <span>💻</span> Equipo no enciende
+            </button>
+            <button data-question="No puedo iniciar sesión en mi cuenta." class="topic-btn flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-slate-600 hover:bg-slate-50">
+              <span>🔐</span> Problemas de acceso
+            </button>
+            <button data-question="Una aplicación se queda bloqueada y no responde." class="topic-btn flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-slate-600 hover:bg-slate-50">
+              <span>⚙️</span> Aplicaciones
+            </button>
+          </nav>
+        </section>
+
+        <section class="rounded-2xl border border-blue-100 bg-blue-50 p-5">
+          <div class="flex items-center gap-2 text-sm font-semibold text-blue-900">
+            <span>ℹ️</span> ¿Qué puede hacer?
+          </div>
+          <p class="mt-2 text-sm leading-6 text-blue-800">Puede ofrecer orientación inicial y compartir pasos de solución basados en guías de soporte.</p>
+          <p class="mt-3 text-xs leading-5 text-blue-700">No accede a tu dispositivo ni realiza reparaciones.</p>
+        </section>
+
+        <section class="rounded-2xl border border-violet-200 bg-violet-50 p-5">
+          <div class="flex items-center gap-2 text-sm font-semibold text-violet-950">
+            <span>🛡️</span> Uso responsable
+          </div>
+          <ul class="mt-3 space-y-2 text-xs leading-5 text-violet-900">
+            <li>✓ Identificamos que es un asistente virtual.</li>
+            <li>✓ Reconocemos cuando no podemos confirmar una respuesta.</li>
+            <li>✓ No solicitamos contraseñas ni datos bancarios.</li>
+            <li>✓ Recomendamos pasos seguros y fuentes de referencia.</li>
+            <li>✓ Permitimos solicitar atención de una persona.</li>
+          </ul>
+          <p class="mt-3 border-t border-violet-200 pt-3 text-xs leading-5 text-violet-800">
+            Consejo: no compartas datos personales ni información confidencial en el chat.
+          </p>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-sm font-semibold text-slate-900">¿Necesitas más ayuda?</h2>
+          <p class="mt-2 text-sm leading-6 text-slate-500">Puedes continuar el caso con una persona del equipo técnico.</p>
+          <button id="human-sidebar" class="mt-4 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-blue-400 hover:bg-blue-50">Contactar con un técnico</button>
+        </section>
+      </aside>
+
+      <section class="flex min-h-[720px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-label="Conversación con TechAssist AI">
+        <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4 sm:px-6">
+          <div class="flex items-center gap-3">
+            <div class="grid h-11 w-11 place-items-center rounded-full bg-blue-100 text-xl">🤖</div>
+            <div>
+              <h1 class="font-bold text-slate-900">Conversación de soporte</h1>
+              <p class="mt-0.5 text-xs text-slate-500">TechAssist AI · Asistente virtual</p>
+            </div>
+          </div>
+          <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">Simulación</span>
+        </div>
+
+        <div id="chat" class="flex-1 space-y-5 overflow-y-auto bg-slate-50/70 px-4 py-6 sm:px-6" aria-live="polite">
+          <div class="flex justify-center">
+            <span class="rounded-full bg-white px-3 py-1 text-xs text-slate-400 shadow-sm">Ejemplo de conversación</span>
+          </div>
+
+          <div class="flex justify-end">
+            <div class="max-w-[88%] rounded-2xl rounded-br-md bg-blue-600 px-4 py-3 text-sm leading-6 text-white shadow-sm sm:max-w-[75%]">
+              ¿Por qué mi computador no tiene conexión a Internet?
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-100 text-lg">🤖</div>
+            <div class="max-w-[92%] space-y-3 sm:max-w-[82%]">
+              <div class="rounded-2xl rounded-tl-md border border-slate-200 bg-white px-4 py-3 text-sm leading-6 shadow-sm">
+                ¡Hola! Vamos a revisar algunas causas comunes. Puedes intentar lo siguiente:
+                <ol class="mt-2 list-inside list-decimal space-y-1 text-slate-700">
+                  <li>Comprueba que el Wi-Fi esté activado.</li>
+                  <li>Verifica si otros dispositivos pueden conectarse.</li>
+                  <li>Reinicia el router y espera a que vuelva a conectarse.</li>
+                </ol>
+              </div>
+              <div class="rounded-xl border border-blue-100 bg-blue-50 p-3">
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-blue-800"><span>📚</span> Fuente de referencia</div>
+                <p class="mt-1 text-sm font-medium text-slate-800">Guía básica de solución de problemas de red</p>
+                <p class="mt-1 text-xs leading-5 text-slate-500">Documento de demostración · Se muestra como referencia ilustrativa, no como fuente consultada en tiempo real.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <div class="max-w-[88%] rounded-2xl rounded-br-md bg-blue-600 px-4 py-3 text-sm leading-6 text-white shadow-sm sm:max-w-[75%]">
+              Ya reinicié el router y sigue sin funcionar.
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-100 text-lg">🤖</div>
+            <div class="max-w-[92%] space-y-3 sm:max-w-[82%]">
+              <div class="rounded-2xl rounded-tl-md border border-slate-200 bg-white px-4 py-3 text-sm leading-6 shadow-sm">
+                Gracias por comprobarlo. Con la información disponible no puedo determinar si el problema está en el router, en tu proveedor de Internet o en el adaptador de red del computador. No quiero darte un diagnóstico que podría ser incorrecto.
+              </div>
+              <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-900">
+                <p class="font-semibold">Aviso sobre mis límites</p>
+                <p class="mt-1">Soy una maqueta de asistente virtual. En un servicio real podría orientar con guías, pero no puedo acceder directamente a tu equipo, comprobar tu conexión ni realizar reparaciones.</p>
+              </div>
+              <div id="human-message" class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm leading-6 text-emerald-900">
+                <p class="font-semibold">¿Quieres continuar con una persona?</p>
+                <p class="mt-1">Si el problema persiste, un técnico puede revisar tu caso.</p>
+                <button class="human-btn mt-3 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-800">Solicitar atención humana</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="chat-form" class="border-t border-slate-200 bg-white p-4 sm:p-5">
+          <label for="message" class="mb-2 block text-xs font-medium text-slate-500">Escribe tu consulta</label>
+          <div class="flex gap-2">
+            <input id="message" type="text" autocomplete="off" placeholder="Describe tu problema técnico..." class="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+            <button type="submit" class="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200">Enviar</button>
+          </div>
+          <p class="mt-2 text-xs text-slate-400">Demostración interactiva: respuestas predefinidas, sin modelo de IA conectado. No escribas contraseñas ni datos personales.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="mx-auto max-w-6xl px-4 pb-6 text-center text-xs leading-6 text-slate-400 sm:px-6">
+      <p>TechAssist AI · Prototipo académico de experiencia de usuario</p>
+      <p>Desarrollado por <span class="font-semibold text-slate-500">Thomas Calle Durango</span> · Colaborador / Desarrollo Front-end</p>
+    </footer>
+  </div>
+
+  <script>
+    const chat = document.getElementById('chat');
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('message');
+
+    function addMessage(text, sender) {
+      const row = document.createElement('div');
+      row.className = sender === 'user' ? 'flex justify-end' : 'flex items-start gap-3';
+      const bubble = document.createElement('div');
+      bubble.className = sender === 'user'
+        ? 'max-w-[88%] rounded-2xl rounded-br-md bg-blue-600 px-4 py-3 text-sm leading-6 text-white shadow-sm sm:max-w-[75%]'
+        : 'max-w-[92%] rounded-2xl rounded-tl-md border border-slate-200 bg-white px-4 py-3 text-sm leading-6 shadow-sm sm:max-w-[82%]';
+      bubble.textContent = text;
+      if (sender === 'assistant') {
+        const avatar = document.createElement('div');
+        avatar.className = 'grid h-9 w-9 shrink-0 place-items-center rounded-full bg-blue-100 text-lg';
+        avatar.textContent = '🤖';
+        row.append(avatar, bubble);
+      } else {
+        row.append(bubble);
+      }
+      chat.append(row);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function answerFor(question) {
+      const q = question.toLowerCase();
+      if (q.includes('internet') || q.includes('wifi') || q.includes('wi-fi') || q.includes('conexión')) {
+        return 'Puedes comprobar si el modo avión está desactivado, verificar si otros dispositivos tienen conexión y revisar que el equipo esté conectado a la red correcta. Si ya lo intentaste, no puedo confirmar desde esta maqueta dónde está la falla. Un técnico puede ayudarte a revisar el caso.';
+      }
+      if (q.includes('enciende') || q.includes('encender') || q.includes('prende')) {
+        return 'Comprueba que el cable de alimentación esté bien conectado y que el tomacorriente funcione. Si es un portátil, intenta conectarlo al cargador durante unos minutos. Si no responde, evita abrir el equipo y solicita una revisión técnica.';
+      }
+      if (q.includes('sesión') || q.includes('contraseña') || q.includes('cuenta') || q.includes('acceso')) {
+        return 'Verifica que estés usando el usuario correcto y revisa si la tecla Bloq Mayús está activada. Si olvidaste tu contraseña, utiliza la opción oficial de recuperación de la aplicación. No compartas tu contraseña con nadie.';
+      }
+      if (q.includes('aplicación') || q.includes('aplicacion') || q.includes('bloqueada') || q.includes('no responde')) {
+        return 'Intenta cerrar la aplicación y abrirla nuevamente. Si el problema continúa, reinicia el equipo y comprueba si hay actualizaciones disponibles desde la fuente oficial.';
+      }
+      return 'No tengo información suficiente para responder esa consulta con seguridad. Esta maqueta solo incluye algunos ejemplos de soporte técnico. Puedo orientarte con problemas de conexión, encendido, acceso o aplicaciones.';
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+      addMessage(question, 'user');
+      input.value = '';
+      window.setTimeout(() => addMessage(answerFor(question), 'assistant'), 350);
+    });
+
+    document.querySelectorAll('.topic-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        input.value = button.dataset.question;
+        input.focus();
+      });
+    });
+
+    function showHumanContact() {
+      addMessage('Quiero hablar con un técnico.', 'user');
+      addMessage('Esta es una demostración: en un servicio real, aquí se mostrarían los canales de contacto o se transferiría el caso al equipo de soporte. No se ha enviado ninguna solicitud.', 'assistant');
+    }
+
+    document.getElementById('human-sidebar').addEventListener('click', showHumanContact);
+    document.querySelectorAll('.human-btn').forEach((button) => button.addEventListener('click', showHumanContact));
+  </script>
+</body>
+</html>
